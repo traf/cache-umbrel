@@ -1,0 +1,32 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: traf-cache_server_1
+      APP_PORT: 8090
+  server:
+    # Intentionally fails closed until a reviewed multi-arch Cache image exists.
+    image: ghcr.io/traf/cache:1.3@sha256:058e1fc119e1f023ea575279cdcc450da3c2251f60bcf61b19e05b546415015c
+    user: "1000:1000"
+    init: true
+    restart: on-failure
+    stop_grace_period: 30s
+    environment:
+      CACHE_TRUSTED_PROXY: ${GATEWAY_IP:?Umbrel gateway address is required}
+      CACHE_MAC_DOWNLOAD_URL: https://github.com/traf/cache/releases/latest/download/Cache.dmg
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${UMBREL_ROOT}/home:/umbrel-home
+    ports:
+      - "22001:22001/tcp"
+      - "22001:22001/udp"
+      - "21027:21027/udp"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Only sync and local-discovery ports are published. Admin stays on container loopback.
+    # Home is the source catalog. The Mac explicitly selects downloads into ~/Cache.
+    # No Docker socket, other app data or external storage mounts.
