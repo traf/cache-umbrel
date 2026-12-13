@@ -5,7 +5,7 @@ services:
       APP_PORT: 8090
   server:
     # Intentionally fails closed until a reviewed multi-arch Cache image exists.
-    image: ghcr.io/traf/cache:1.6@sha256:e69994e500e89031bfa0d985ee9c0b03126687770deefb89c7acd2ed5ebd8de3
+    image: ghcr.io/traf/cache:1.7@sha256:0144f54cf22886fcac750437504bf6614d81cc016ede135587ae652f07357240
     user: "1000:1000"
     init: true
     restart: on-failure
