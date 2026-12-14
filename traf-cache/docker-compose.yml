@@ -4,8 +4,7 @@ services:
       APP_HOST: traf-cache_server_1
       APP_PORT: 8090
   server:
-    # Intentionally fails closed until a reviewed multi-arch Cache image exists.
-    image: ghcr.io/traf/cache:1.7@sha256:0144f54cf22886fcac750437504bf6614d81cc016ede135587ae652f07357240
+    image: ghcr.io/traf/cache:1.8@sha256:b4aef3786bb1aeb28df0c20e94bfe609772beea6bf90b178a13af79738757465
     user: "1000:1000"
     init: true
     restart: on-failure
